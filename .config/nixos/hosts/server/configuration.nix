@@ -198,6 +198,7 @@
         nginx-botsearch.settings = {
           enabled = true;
           filter = "nginx-botsearch";
+          backend = "auto";
           logpath = "/var/log/nginx/access.log";
           maxretry = 2;
           bantime = 86400;
@@ -206,6 +207,7 @@
         nginx-bad-request.settings = {
           enabled = true;
           filter = "nginx-bad-request";
+          backend = "auto";
           logpath = "/var/log/nginx/access.log";
           maxretry = 2;
           bantime = 86400;
