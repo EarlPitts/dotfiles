@@ -307,7 +307,25 @@ require('blink.cmp').setup({
     default = {'path', 'lsp', 'buffer'},
     providers = {
       buffer = {min_keyword_length = 3},
-      lsp = {fallbacks = {}},
+      lsp = {
+        fallbacks = {},
+        transform_items = function(_, items)
+          local function clean(s)
+            if type(s) ~= 'string' then return s end
+            return (s:gsub('%s*\r?\n%s*', ' '))
+          end
+
+          for _, item in ipairs(items) do
+            item.label = clean(item.label)
+            if item.detail then item.detail = clean(item.detail) end
+            if item.labelDetails then
+              item.labelDetails.detail = clean(item.labelDetails.detail)
+              item.labelDetails.description = clean(item.labelDetails.description)
+            end
+          end
+          return items
+        end,
+      },
       path = {fallbacks = {'lsp'}},
     },
   },

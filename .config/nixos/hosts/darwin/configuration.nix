@@ -40,11 +40,6 @@ in
     font-awesome
   ];
 
-  environment.systemPackages = with pkgs; [
-    docker
-    colima
-  ];
-
   services.tailscale.enable = true;
 
   networking.applicationFirewall = {
@@ -57,6 +52,7 @@ in
       ProgramArguments = [
         "${pkgs.colima}/bin/colima"
         "start"
+        "--foreground"
       ];
       RunAtLoad = true;
       KeepAlive = true;
@@ -80,7 +76,6 @@ in
       "terraform"
     ];
     taps = [
-      "nikitabobko/tap"
       {
         name = "crmne/tap";
         trusted = true;
@@ -92,7 +87,6 @@ in
       }
     ];
     casks = [
-      "aerospace"
       "ghostty"
       # "anki"
       "google-chrome"

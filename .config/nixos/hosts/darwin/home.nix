@@ -17,7 +17,6 @@
       k9s
       colima
       docker
-      docker-compose
       iproute2mac
       postgresql
       zathura
@@ -56,8 +55,6 @@
       maxCacheTtl = 60480000;
       defaultCacheTtl = 60480000;
     };
-
-    aerospace.enable = true;
   };
 
 }
