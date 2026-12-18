@@ -72,7 +72,16 @@
   };
 
   # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ 9090 ];
+  networking.firewall = {
+    # Calibre
+    allowedTCPPorts = [
+      9090
+      54982
+    ];
+    allowedUDPPorts = [
+      54982
+    ];
+  };
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
