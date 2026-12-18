@@ -59,6 +59,7 @@ in
       WorkingDirectory = "/Users/I348749";
       EnvironmentVariables = {
         PATH = "${pkgs.docker}/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+        XDG_CONFIG_HOME = "/Users/I348749/.config";
       };
     };
   };
