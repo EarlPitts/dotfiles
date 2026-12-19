@@ -31,6 +31,7 @@ in
         "libvirtd"
         "video"
         "docker"
+        "dialout"
       ];
       shell = pkgs.zsh;
     };
