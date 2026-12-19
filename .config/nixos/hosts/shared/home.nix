@@ -97,14 +97,15 @@
     pi-coding-agent
 
     # Langs
-
-    (agda.withPackages (ps: [ ps.standard-library ]))
     ## Shell
     shellcheck
     bash-language-server
     ## Nix
     nixd
     nixfmt
+    nix-sweep
+    nix-tree
+    nix-du
     ## Python
     pyright
   ];
