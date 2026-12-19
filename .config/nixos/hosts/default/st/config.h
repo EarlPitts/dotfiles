@@ -5,7 +5,8 @@
  *
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font = "Fira Code:pixelsize=16:antialias=true:autohint=true";
+/* Noto Sans Symbols 2 is a fallback for braille */
+static char *font = "Fira Code,Noto Sans Symbols 2:pixelsize=16:antialias=true:autohint=true";
 static int borderpx = 2;
 
 /*
