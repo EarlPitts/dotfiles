@@ -212,6 +212,15 @@
 
   services.upower.enable = true;
 
+  services.smartd = {
+    enable = true;
+    defaults.monitored = "-a -o on -s (S/../.././12|L/../../7/13)";
+    notifications = {
+      systembus-notify.enable = true;
+      wall.enable = true;
+    };
+  };
+
   services.throttled = {
     enable = true;
     extraConfig = ''
