@@ -54,7 +54,6 @@
     feh
     sxiv
     calibre
-    xdpyinfo
     xclip
     anki
     scrot
@@ -67,8 +66,6 @@
     wireshark
     (bottles.override { removeWarningPopup = true; })
     (import ./st.nix { inherit pkgs; })
-
-    polkit
 
     # Langs
 
