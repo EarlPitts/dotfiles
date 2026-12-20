@@ -38,17 +38,12 @@
     lsof
     neomutt
     isync
-    smartmontools
     borgbackup
     yt-dlp
     sshfs
     iw # i3blocks
-    pulseaudio # For pactl (i3blocks)
     udiskie
     playerctl
-
-    # Devtools
-    gcc
 
     # GUI
     rofi
@@ -56,18 +51,14 @@
     rofi-calc
     ueberzugpp
     adwaita-icon-theme
-    zed-editor
     feh
     sxiv
     calibre
     xdpyinfo
     xclip
     anki
-    grobi
-    libnotify
     scrot
     qbittorrent
-    telegram-desktop
     darktable
     spotify
     poppler-utils # For zathura preview
