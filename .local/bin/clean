@@ -2,8 +2,6 @@
 
 set -e
 
-# nix store gc --debug
-sudo nix profile wipe-history --profile /nix/var/nix/profiles/system --older-than 14d
-sudo nix-collect-garbage --delete-old
-nix-collect-garbage --delete-old
+sudo nix-collect-garbage --delete-older-than 14d # system profiles
+nix-collect-garbage --delete-older-than 14d # user profiles (home manager)
 nix store optimise
