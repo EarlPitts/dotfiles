@@ -6,13 +6,16 @@ if [ -z "$STEP" ] ; then
     STEP="${1:-5%}"
 fi
 
-active_sink=$(pactl info | grep "Default Sink" | cut -d":" -f2)
-pactl_output=$(pactl list sinks | grep -A7 "Name:$active_sink")
+active_sink=$(wpctl inspect @DEFAULT_AUDIO_SINK@ | sed -n 's/.*node\.name = "\(.*\)"/\1/p')
+wpctl_output=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
 
-volume=$(echo "$pactl_output" | grep -P "\tVolume:" | cut -d/ -f2 | tr -d " ")
-muted=$(echo "$pactl_output" | grep Mute | cut -d" " -f2)
+volume=$(echo "$wpctl_output" | awk '{ printf "%d%%", $2 * 100 + 0.5 }')
+case "$wpctl_output" in
+    *MUTED*) muted=yes ;;
+    *) muted=no ;;
+esac
 
-if [[ "$active_sink" =~ bluez_output.* ]]; then
+if echo "$active_sink" | grep -q '^bluez_output'; then
     battery=$(bluetoothctl info | grep Battery | cut -d" " -f4)
     if [ "$muted" = yes ]; then
         echo " ($volume) $battery"
