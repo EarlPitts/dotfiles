@@ -26,7 +26,8 @@ set.laststatus = 3                  -- Global statusline
 set.showmode = false
 
 -- Folding
-set.foldmethod = 'indent' -- Fold based on indent level
+set.foldmethod = 'expr'   -- Fold based on treesitter
+set.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 set.foldnestmax = 5       -- 5 nested fold max
 set.foldlevelstart = 5    -- Open most folds by default
 

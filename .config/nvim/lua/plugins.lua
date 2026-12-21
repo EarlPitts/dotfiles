@@ -47,9 +47,8 @@ require("lazy").setup({
   },
   {
     "mason-org/mason-lspconfig.nvim",
-    opts = {},
     dependencies = {
-        { "mason-org/mason.nvim", opts = {} },
+        "mason-org/mason.nvim",
         "neovim/nvim-lspconfig",
     },
   },
@@ -101,7 +100,6 @@ require("lazy").setup({
   'chrisbra/Recover.vim',
   {
     "olimorris/codecompanion.nvim",
-    opts = {},
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",

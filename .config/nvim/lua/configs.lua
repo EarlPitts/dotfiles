@@ -27,11 +27,6 @@ require('nvim-treesitter').install {
   'vimdoc'
 }
 
-vim.api.nvim_exec([[
-    set foldmethod=expr
-    set foldexpr=nvim_treesitter#foldexpr()
-]], true)
-
 -- Undotree
 vim.cmd("packadd nvim.undotree")
 
@@ -272,7 +267,7 @@ vim.g.tagbar_type_scala   = {
 
 -- CodeCompanion
 require("codecompanion").setup({
-  strategies = {
+  interactions = {
     chat = {
       adapter = {
         name = "copilot",
@@ -281,7 +276,9 @@ require("codecompanion").setup({
     },
   },
 })
-vim.cmd([[cab cc CodeCompanion]])
+vim.keymap.set('ca', 'cc', function()
+  return vim.fn.getcmdtype() == ':' and vim.fn.getcmdline() == 'cc' and 'CodeCompanion' or 'cc'
+end, { expr = true })
 
 -- Blink
 require('blink.cmp').setup({
@@ -345,9 +342,9 @@ require('blink.cmp').setup({
 
 -- Mason
 require("mason").setup()
-require("mason-lspconfig").setup {
+require("mason-lspconfig").setup({
   automatic_enable = false,
-}
+})
 
 -- require("neotest").setup({
 --   adapters = {
