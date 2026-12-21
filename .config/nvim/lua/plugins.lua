@@ -16,55 +16,41 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
   -- Navigation
-  'kyazdani42/nvim-tree.lua',
-  'majutsushi/tagbar',
-  'nvim-telescope/telescope.nvim',
+  'nvim-tree/nvim-tree.lua',
+  'preservim/tagbar',
+  { 'nvim-telescope/telescope.nvim', dependencies = { 'nvim-lua/plenary.nvim' } },
 
   -- Editing
   'tpope/vim-surround',
-  -- 'editorconfig/editorconfig-vim,'
 
   -- Writing
   { 'junegunn/goyo.vim',      ft = 'markdown' },
   { 'junegunn/limelight.vim', ft = 'markdown' },
 
   -- Analysis
-  -- {'dense-analysis/ale', ft = {'bash', 'sh', 'zsh', 'c', 'tex', 'lua', 'markdown'}},
-  -- {'Valloric/YouCompleteMe',
-  --     run = './install.py --clang-completer',
-  --     ft = {'python', 'c'}
-  -- }
   'neovim/nvim-lspconfig',
   {
     'nvim-treesitter/nvim-treesitter',
     lazy = false,
     build = ':TSUpdate'
   },
-  { 'scalameta/nvim-metals',           dependencies = { "nvim-lua/plenary.nvim" } },
-  -- 'mfussenegger/nvim-dap',
-  { 'saghen/blink.cmp',
-    branch = 'v1'
-  },
+  { 'scalameta/nvim-metals', dependencies = { 'nvim-lua/plenary.nvim' } },
+  { 'saghen/blink.cmp',      branch = 'v1' },
   {
-    "mason-org/mason-lspconfig.nvim",
+    'mason-org/mason-lspconfig.nvim',
     dependencies = {
-        "mason-org/mason.nvim",
-        "neovim/nvim-lspconfig",
+      'mason-org/mason.nvim',
+      'neovim/nvim-lspconfig',
     },
   },
 
   -- Notes
-  { 'vimwiki/vimwiki' },
+  'vimwiki/vimwiki',
   {
     'iamcco/markdown-preview.nvim',
-    build = function() vim.fn["mkdp#util#install"]() end,
+    build = function() vim.fn['mkdp#util#install']() end,
     ft = { 'markdown' }
   },
-
-  -- { "nvim-neorg/neorg",
-  --     build = ":Neorg sync-parsers",
-  --     dependencies = { "nvim-lua/plenary.nvim" },
-  -- },
 
   -- Git TODO load these only if in git repo
   'tpope/vim-fugitive',
@@ -75,34 +61,19 @@ require("lazy").setup({
 
   -- Looks
   'RRethy/base16-nvim',
-  'hoob3rt/lualine.nvim',
-  -- 'ryanoasis/vim-devicons'
-  -- {'vim-airline/vim-airline', dependencies = 'vim-airline/vim-airline-themes'}
-  -- 'RRethy/nvim-base16'
+  'nvim-lualine/lualine.nvim',
 
   -- Misc
-  -- {
-  --   "nvim-neotest/neotest",
-  --   dependencies = {
-  --     "nvim-neotest/nvim-nio",
-  --     "nvim-lua/plenary.nvim",
-  --     "antoinemadec/FixCursorHold.nvim",
-  --     "nvim-treesitter/nvim-treesitter",
-  --     "stevanmilic/neotest-scala",
-  --     "mrcjkb/neotest-haskell"
-  --   }
-  -- },
-  { 'aserowy/tmux.nvim' },
+  'aserowy/tmux.nvim',
   'metakirby5/codi.vim', -- TODO ft python, codi zsh func
   { 'Olical/conjure',         ft = { 'scheme', 'racket', 'python' } },
   { 'wlangstroth/vim-racket', ft = 'scheme' },
-  'tweekmonster/startuptime.vim',
   'chrisbra/Recover.vim',
   {
-    "olimorris/codecompanion.nvim",
+    'olimorris/codecompanion.nvim',
     dependencies = {
-      "nvim-lua/plenary.nvim",
-      "nvim-treesitter/nvim-treesitter",
+      'nvim-lua/plenary.nvim',
+      'nvim-treesitter/nvim-treesitter',
     },
   },
 })

@@ -84,10 +84,8 @@ vim.lsp.enable('bashls')
 
 
 -- Global mappings.
--- See `:help vim.diagnostic.*` for documentation on any of the below functions
+vim.diagnostic.config({ virtual_text = true })
 map('n', '<space>e', vim.diagnostic.open_float)
-map('n', '[d', function() vim.diagnostic.jump({ count = -1 }) end)
-map('n', ']d', function() vim.diagnostic.jump({ count = 1 }) end)
 map('n', '<space>q', vim.diagnostic.setqflist)
 
 -- Use LspAttach autocommand to only map the following keys
@@ -95,8 +93,6 @@ map('n', '<space>q', vim.diagnostic.setqflist)
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('UserLspConfig', {}),
   callback = function(ev)
-    vim.diagnostic.config({ virtual_text = true })
-
     -- Buffer local mappings.
     -- See `:help vim.lsp.*` for documentation on any of the below functions
     local opts = { buffer = ev.buf }
@@ -114,15 +110,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
     map({ 'n', 'v' }, '<space>ca', vim.lsp.buf.code_action, opts)
     map('n', 'gr', vim.lsp.buf.references, opts)
     map('n', '<space>f', function()
-      vim.lsp.buf.format { filter = function(client) return client.name ~= "volar" end }
+      vim.lsp.buf.format { filter = function(client) return client.name ~= "vue_ls" end }
     end, opts)
     map("n", "<space>K", function()
       vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
     end, opts)
   end,
 })
-
-
 
 local metals_config = require("metals").bare_config()
 metals_config.init_options.statusBarProvider = "on"

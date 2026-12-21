@@ -38,29 +38,17 @@ map('n', '<C-b>', '<cmd>Telescope buffers<CR>')
 map('n', '<C-g>', '<cmd>Telescope live_grep<CR>')
 map('n', '<C-t>', '<cmd>Telescope tags<CR>')
 map('n', '<leader><C-p>', '<cmd>Telescope find_files<CR>')
-map('n', '<C-s>', '<cmd>lua require"telescope.builtin".find_files({cwd = "~/References/Snippets"})<CR>')
+map('n', '<C-s>', function()
+  require('telescope.builtin').find_files({ cwd = '~/References/Snippets' })
+end)
 
--- Neotest
--- map('n', "tO", '<cmd>lua require("neotest").summary.toggle()<cr>')
--- map('n', "tP", '<cmd>lua require("neotest").output_panel.toggle()<cr>')
--- map('n', "tR", '<cmd>lua require("neotest").run.run(vim.fn.expand("%"))<cr>')
--- map('n', "td", '<cmd>lua require("neotest").run.run({strategy = "dap"})<cr>')
--- map('n', "to", '<cmd>lua require("neotest").output.open()<cr>')
--- map('n', "tr", '<cmd>lua require("neotest").run.run()<cr>')
--- map('n', "ts", '<cmd>lua require("neotest").run.stop()<cr>')
-
--- git awareness for file picker
-if vim.fn.isdirectory(".git") == 1 then
-  map('n', '<C-p>', '<cmd>Telescope git_files<CR>')
-else
-  map('n', '<C-p>', '<cmd>Telescope find_files<CR>')
-end
-
--- map('n', '<Space>', 'za')                                -- Folding
+-- Git-aware file picker (falls back outside of git repos)
+map('n', '<C-p>', function()
+  local builtin = require('telescope.builtin')
+  if not pcall(builtin.git_files) then builtin.find_files() end
+end)
 
 -- Copy to/from clipboard
--- map('n', '<C-c>', '"+yy')
--- map('v', '<C-c>', '"+y')
 map('n', '<C-c>', ':w !xclip -selection clipboard<CR><CR>')
 map('v', '<C-c>', ':w !xclip -selection clipboard<CR><CR>')
 map('i', '<C-v>', '<ESC>:.!xclip -selection clipboard -o<CR>') -- This is horrible, find some better way

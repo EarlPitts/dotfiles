@@ -21,7 +21,7 @@ set.cursorlineopt = 'line'          -- Don't underline line number
 set.number = true                   -- Show line numbers
 -- set.relativenumber = true           -- Relative number
 set.title = true                    -- TODO
-set.shortmess = set.shortmess + 'I' -- Turn off intro message
+set.shortmess:append('I')           -- Turn off intro message
 set.laststatus = 3                  -- Global statusline
 set.showmode = false
 
@@ -35,10 +35,8 @@ set.foldlevelstart = 5    -- Open most folds by default
 vim.cmd.colorscheme 'base16-eighties'
 
 -- Misc
-vim.opt.clipboard = 'unnamed'   -- System clipboard (primary)
-vim.opt.mouse = ''
-
-local colors = require('base16-colorscheme').colors
+set.clipboard = 'unnamed' -- System clipboard (primary)
+set.mouse = ''
 
 -- Diff colors
 vim.api.nvim_set_hl(0, 'DiffAdd', { bg = '#424c3f' })
@@ -46,4 +44,4 @@ vim.api.nvim_set_hl(0, 'DiffDelete', { bg = '#462F2F' })
 vim.api.nvim_set_hl(0, 'DiffChange', { bg = '#222f33' })
 vim.api.nvim_set_hl(0, 'DiffText', { bg = '#2F4146' })
 
-vim.opt.fillchars:append("diff:╱")
+set.fillchars:append('diff:╱')

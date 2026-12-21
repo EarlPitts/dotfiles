@@ -1,10 +1,6 @@
 -- Plugin Configs
 
 local map = vim.keymap.set
-local noremap = { noremap = true }
-
--- Lower startup time
-vim.loader.enable()
 
 require('nvim-treesitter').install {
   'bash',
@@ -32,6 +28,7 @@ vim.cmd("packadd nvim.undotree")
 
 -- Markdown preview
 vim.g.mkdp_theme = 'light'
+vim.g.mkdp_command_for_global = 1 -- Make it available for all formats
 
 -- Gitsigns
 require('gitsigns').setup {
@@ -97,17 +94,11 @@ require('telescope').setup {
   }
 }
 
--- UltiSnips
-vim.g.UltiSnipsExpandTrigger = '<tab>'
-vim.g.UltiSnipsJumpForwardTrigger = '<tab>'
---let g:UltiSnipsJumpBackwardTrigger="<c-z>"
-vim.g.UltiSnipsSnippetDirectories = { 'UltiSnips', 'my_snippets' }
-
 -- NvimTree
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
-map('n', '<C-n>', '<cmd>NvimTreeToggle<CR>', noremap)
+map('n', '<C-n>', '<cmd>NvimTreeToggle<CR>')
 vim.api.nvim_create_autocmd('BufEnter', { -- Close nvim-tree is last buffer
   command = "if winnr('$') == 1 && bufname() == 'NvimTree_' . tabpagenr() | quit | endif",
   nested = true,
@@ -139,20 +130,6 @@ require('nvim-tree').setup {
   on_attach = my_on_attach
 }
 
--- Ale
-vim.g.ale_set_highlights = 0 -- Disable highlights
-
--- YouCompleteMe
--- map('n', 'gd', ':YcmCompleter GoToDefinition<CR>', noremap)
--- map('n', 'gr', ':YcmCompleter GoToReferences<CR>', noremap)
--- map('n', 'K', ':YcmCompleter GetDoc<CR>', noremap)
--- vim.g.ycm_show_diagnostics_ui = 0 -- Disable Diagnostics
--- vim.g.ycm_auto_trigger = 0
--- vim.g.ycm_key_invoke_completion = '<C-n>'
--- vim.g.ycm_autoclose_preview_window_after_insertion = 1
--- vim.g.ycm_key_list_select_completion = '[]'
--- vim.g.ycm_key_list_previous_completion = '[]'
-
 -- VimWiki
 vim.g.vimwiki_list = { {
   path = '~/Personal/Wiki',
@@ -176,41 +153,11 @@ vim.g.tagbar_type_vimwiki = {
   ctagsbin = '~/.config/nvim/vwtags.py',
   ctagsargs = 'markdown',
 }
---vim.g.vimwiki_folding = 'list'
-
--- Neorg
--- require("neorg").setup {
---     load = {
---     ["core.defaults"] = {}, -- Loads default behaviour
---     ["core.concealer"] = {}, -- Adds pretty icons to your documents
---     ["core.dirman"] = { -- Manages Neorg workspaces
---         config = {
---         workspaces = {
---             notes = "~/Projects/active/neorg/notes",
---         },
---         },
---     },
---     },
--- }
-
--- Markdown Preview
-vim.g.mkdp_command_for_global = 1 -- Make it available for all formats
-
--- Syntastic
-vim.g.syntastic_always_populate_loc_list = 1
-vim.g.syntastic_auto_loc_list = 2
-vim.g.syntastic_check_on_open = 1
-vim.g.syntastic_check_on_wq = 0
 
 -- Diffview
-local cb = require 'diffview.config'.diffview_callback
 require 'diffview'.setup {
   use_icons = false
 }
-
--- Conjure
--- vim.g['conjure#filetype#scheme']              = 'conjure.client.guile.socket'
--- vim.g['conjure#client#guile#socket#pipename'] = "/tmp/.guile-socket"
 
 -- Tagbar Haskell
 vim.g.tagbar_type_haskell = {
@@ -276,7 +223,7 @@ require("codecompanion").setup({
     },
   },
 })
-vim.keymap.set('ca', 'cc', function()
+map('ca', 'cc', function()
   return vim.fn.getcmdtype() == ':' and vim.fn.getcmdline() == 'cc' and 'CodeCompanion' or 'cc'
 end, { expr = true })
 
@@ -345,13 +292,3 @@ require("mason").setup()
 require("mason-lspconfig").setup({
   automatic_enable = false,
 })
-
--- require("neotest").setup({
---   adapters = {
---     require("neotest-scala")({
---         runner = "sbt",
---         framework = "scalatest",
---     }),
---     require("neotest-haskell")
---   },
--- })
