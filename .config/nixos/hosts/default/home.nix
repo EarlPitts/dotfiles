@@ -44,6 +44,7 @@
     iw # i3blocks
     udiskie
     playerctl
+    libnotify
 
     # GUI
     rofi
